@@ -1,0 +1,349 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES
+   --------------------------------------------------------------------------
+   1.1 Paleta de colores
+   1.2 Espacios, bordes y sombras
+   1.3 Transiciones
+   ========================================================================== */
+:root {
+  /* 1.1 Colores */
+  --primary:               #3a86ff;
+  --primary-dark:          #145dc4;
+  --info:                  #4cc9f0;
+  --success:               #2dc653;
+  --success-dark:          #27ae60;
+  --danger:                #e63946;
+  --warning:               #ffc300;
+  --light:                 #f8f9fa;
+  --dark:                  #212529;
+  --gray:                  #6c757d;
+  --gray-light:            #e9ecef;
+  --gray-dark:             #343a40;
+
+  /* 1.2 Espacios y bordes */
+  --border:                #dee2e6;
+  --body-bg:               #edf0f6;
+  --border-radius:         0.75rem;
+  --shadow:                rgba(0, 0, 0, 0.1);
+
+  /* 1.3 Transiciones */
+  --transition-default:    all 0.15s ease-in-out;
+}
+
+
+/* ==========================================================================
+   2. ESTILOS BASE
+   --------------------------------------------------------------------------
+   2.1 Tipografía y fondo
+   ========================================================================== */
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--body-bg);
+}
+
+
+/* ==========================================================================
+   3. TIPOGRAFÍA Y ENCABEZADOS
+   --------------------------------------------------------------------------
+   3.1 Títulos principales
+   ========================================================================== */
+.page-title {
+  color: var(--dark);
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--primary);
+  border-radius: 2px;
+}
+
+
+/* ==========================================================================
+   4. CONTENEDORES
+   --------------------------------------------------------------------------
+   4.1 Contenedor principal con animación
+   ========================================================================== */
+.container-container {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  margin: 0 auto;
+  position: relative;
+  animation: fadeInUp 0.6s ease-out;
+}
+/* @keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+} */
+
+
+/* ==========================================================================
+   5. FORMULARIOS
+   --------------------------------------------------------------------------
+   5.1 Labels
+   5.2 Inputs y selects
+   ========================================================================== */
+/* 5.1 Labels */
+.form-label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--dark);
+}
+
+/* 5.2 Controles */
+.form-control {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  background: var(--light);
+  border: 2px solid var(--border);
+  border-radius: 0.5rem;
+  transition: var(--transition-default);
+}
+
+.form-control:hover:not(:focus) {
+  border-color: var(--gray);
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(58,134,255,0.1);
+  background: #fff;
+  outline: none;
+}
+
+/* 5.3 Dropdown mejorado */
+.form-control option {
+  padding: 0.75rem;
+  color: var(--dark);
+  background: #fff;
+}
+.form-control option:first-child {
+  color: var(--gray);
+  font-style: italic;
+}
+.form-control option:not(:first-child):hover {
+  background: var(--light);
+}
+
+
+/* ==========================================================================
+   6. BOTONES
+   --------------------------------------------------------------------------
+   6.1 Botones generales
+   6.2 Grupo de botones
+   ========================================================================== */
+/* 6.1 Estilo base */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  color: var(--light);
+  background: var(--dark);
+  border: none;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0,0,0,0.08);
+  transition: var(--transition-default);
+  cursor: pointer;
+}
+
+.btn i {
+  margin-right: 0.5rem;
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* 6.2 Variantes */
+.btn-save {
+  background: var(--success);
+}
+.btn-save:hover {
+  background: var(--success-dark);
+  box-shadow: 0 0.25rem 0.5rem rgba(45,198,83,0.2);
+  transform: translateY(-2px);
+}
+
+.btn-cancelar {
+  background: var(--gray);
+}
+.btn-cancelar:hover {
+  background: var(--gray-dark);
+  box-shadow: 0 0.25rem 0.5rem rgba(108,117,125,0.2);
+  transform: translateY(-2px);
+}
+
+/* 6.3 Grupo de botones */
+.btn-group {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+.btn-group .btn {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+
+/* ==========================================================================
+   7. VALIDACIÓN
+   --------------------------------------------------------------------------
+   7.1 Mensajes de error
+   ========================================================================== */
+.text-danger {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+
+/* ==========================================================================
+   8. TOASTS (SweetAlert2)
+   --------------------------------------------------------------------------
+   8.1 Variables dinámicas
+   8.2 Estilo base y animaciones
+   8.3 Iconos y contenido
+   ========================================================================== */
+/* 8.1 Definición de color según tipo */
+.colored-toast.swal2-icon-success  { --toast-color: var(--success);  }
+.colored-toast.swal2-icon-error    { --toast-color: var(--danger);   }
+.colored-toast.swal2-icon-warning  { --toast-color: var(--warning); }
+.colored-toast.swal2-icon-info     { --toast-color: var(--info);    }
+.colored-toast.swal2-icon-question { --toast-color: var(--primary); }
+
+/* 8.2 Popup */
+.colored-toast {
+  background-color: var(--toast-color) !important;
+  color: #fff !important;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: var(--border-radius) !important;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15) !important;
+  animation: slideInRight 0.3s ease-out;
+}
+@keyframes slideInRight {
+  from { transform: translateX(100%); opacity: 0; }
+  to   { transform: translateX(0);   opacity: 1; }
+}
+
+/* 8.3 Iconos y texto */
+.colored-toast .swal2-icon {
+  background-color: var(--toast-color) !important;
+  border-color: var(--toast-color) !important;
+  color: #fff !important;
+  filter: brightness(1.1);
+}
+
+/* Asegurar visibilidad de iconos específicos */
+.colored-toast .swal2-icon.swal2-success [class^='swal2-success'] { border-color: #fff !important; }
+.colored-toast .swal2-icon.swal2-error   [class^='swal2-x-mark-line'] { background: #fff !important; }
+.colored-toast .swal2-icon.swal2-warning, 
+.colored-toast .swal2-icon.swal2-info,
+.colored-toast .swal2-icon.swal2-question {
+  border-color: var(--toast-color) !important;
+  color: #fff !important;
+}
+
+/* Título y contenido */
+.colored-toast .swal2-title {
+  color: #fff !important;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.colored-toast .swal2-html-container {
+  color: #fff !important;
+  opacity: 0.95;
+}
+.colored-toast .swal2-timer-progress-bar {
+  background: rgba(255,255,255,0.9) !important;
+  height: 3px !important;
+}
+.colored-toast .swal2-close {
+  color: #fff !important;
+  opacity: 0.8;
+  font-weight: bold;
+  transition: opacity 0.2s ease;
+}
+.colored-toast .swal2-close:hover {
+  opacity: 1;
+}
+
+/* 9.x CARD de categoría */
+.categoria-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  box-shadow: 0 2px 6px var(--shadow);
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+  overflow: hidden;
+}
+
+/* Header coloreado */
+.categoria-header {
+  background: var(--primary);
+  color: #fff;
+  padding: 0.75rem 1rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+/* Lista de permisos dentro de la card */
+.permisos-list {
+  padding: 1rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin-left: 1rem;
+}
+
+/* Restyle CheckBoxList */
+.checkboxlist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.checkboxlist li {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+}
+.checkboxlist input[type="checkbox"] {
+  margin-right: 0.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--primary);
+}
+.checkboxlist label {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--dark);
+  cursor: pointer;
+  transition: color 0.15s ease-in-out;
+}
+.checkboxlist input[type="checkbox"]:hover + label,
+.checkboxlist label:hover {
+  color: var(--primary-dark);
+}

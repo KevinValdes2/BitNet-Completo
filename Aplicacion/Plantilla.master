@@ -1,0 +1,258 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Plantilla.master.cs" Inherits="Aplicacion_Plantilla" %>
+
+<%@ Register Src="~/Aplicacion/widgetsProduccion/TiempoMuerto_widget.ascx" TagPrefix="uc" TagName="TiempoMuerto_widget" %>
+<%@ Register Src="~/Aplicacion/widgetsProduccion/WorkList_widget.ascx" TagPrefix="uc" TagName="WorkList_widget" %>
+<%@ Register Src="~/Aplicacion/widgetsProduccion/Kits_widget.ascx" TagPrefix="uc" TagName="Kits_widget" %>
+<%@ Register Src="~/Aplicacion/widgetsProduccion/ReporteHoraXHora_Widget.ascx" TagPrefix="uc" TagName="HxH_Widget" %>
+
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <link rel="shortcut icon" href="~/images/favicon.ico" runat="server" />
+    <link href="../css/bootstrap.css" rel="stylesheet" />
+    <link href="css/all.css" rel="stylesheet" />
+    <title>Bit Net</title>
+    <script src="../js/jquery.min.js"></script>
+    <script src="../js/bootstrap.js"></script>
+    <script src="js/all.js"></script>
+    <script src="FavMenu/fabmenu.js?v=20251106"></script>
+    <link rel="stylesheet" href="FavMenu/fabmenu.css?v=20251106">
+    <style>
+        html, body{
+            margin: 0px;
+            height: 99%;
+        }
+        .margen{
+            margin: 5px;
+            border:5px solid #337ab7;
+            height: 99%;
+            padding:2px;
+        }
+
+        /* === NUEVOS ESTILOS PARA LAS TABS (Diseño Optimizado) === */
+        
+        /* Barra de pestañas */
+        .nav-tabs-custom {
+            border-bottom: 2px solid #337ab7;
+            background-color: #fff;
+        }
+        
+        /* Enlaces de las pestañas */
+        .nav-tabs-custom > li > a {
+            margin-right: 0;
+            border-radius: 0;
+            color: #555;
+            font-weight: bold;
+            padding: 10px 5px; 
+            font-size: 0.95em;
+            border: 1px solid transparent;
+        }
+
+        /* Estado Activo y Hover */
+        .nav-tabs-custom > li.active > a, 
+        .nav-tabs-custom > li.active > a:focus, 
+        .nav-tabs-custom > li.active > a:hover {
+            border: 1px solid #337ab7;
+            border-bottom-color: #eeebeb; /* Se funde con el fondo del contenido */
+            background-color: #eeebeb; 
+            color: #337ab7;
+            border-top: 3px solid #337ab7; /* El borde azul "bonito" */
+        }
+
+        /* Contenedor del contenido con Scroll */
+        .tab-content-scroll {
+            /* Restamos la altura aproximada de los tabs (42px) para que el scroll funcione perfecto */
+            height: calc(100% - 42px); 
+            overflow-y: auto;
+            background-color: #eeebeb; /* Fondo gris suave para los widgets */
+            border-left: 1px solid #ddd;
+        }
+    </style>
+    <script>
+        function reloj() {
+            var momentoActual = new Date();
+            var hora = momentoActual.getHours();
+            if (hora.toString().length < 2) hora = "0" + hora;
+            var minuto = momentoActual.getMinutes();
+            if (minuto.toString().length < 2) minuto = "0" + minuto;
+            var segundo = momentoActual.getSeconds();
+            if (segundo.toString().length < 2) segundo = "0" + segundo;
+            var imprimir = hora + ":" + minuto + ":" + segundo;
+            $("[id*='tiempo']").text(imprimir);
+            setTimeout("reloj()", 1000)
+        }
+
+        function focusParte() {
+            location.href = "Principal.aspx?id=<%= Request.QueryString["id"] %>&ln=<%= Request.QueryString["ln"] %>"
+        }
+
+        function administracion() {
+            window.open("AdministracionLogin.aspx?id=<%= Request.QueryString["id"] %>&ln=<%= Request.QueryString["ln"] %>", "Administracion", "width=800, height=900, scrollbars=NO");
+        }
+    </script>
+    <script type="text/javascript">
+    "use strict";
+    function contrastColor(hex) {
+      try {
+        var h = (hex || "").replace("#","").trim();
+        if (h.length === 3) h = h.split("").map(function(c){return c+c;}).join("");
+        if (h.length !== 6) return "#333";
+        var r = parseInt(h.substr(0,2),16), g = parseInt(h.substr(2,2),16), b = parseInt(h.substr(4,2),16);
+        var yiq = ((r*299)+(g*587)+(b*114))/1000;
+        return (yiq >= 128) ? "#222" : "#fff";
+      } catch(e){ return "#333"; }
+    }
+
+    function fallbackHexByName(name) {
+      var n = (name||"").toLowerCase();
+      var map = { rojo:"#ff0000", amarillo:"#ffff00", verde:"#00a65a", azul:"#0073b7", morado:"#605ca8", naranja:"#f39c12", gris:"#7f8c8d" };
+      return map[n] || "#666666";
+    }
+
+    function startAndon(url){
+      try { window.location.href = url; }
+      catch(e){ console.error("No se pudo redirigir al ANDON:", e); }
+    }
+
+    function initFab() {
+      var src = Array.isArray(window.ANDON_ITEMS) ? window.ANDON_ITEMS : [];
+      var ctx = window.ANDON_CONTEXT || { idLinea: "", idWorkList: "" };
+      var items = src.map(function(it){
+        var bg = it.colorHex || fallbackHexByName(it.text);
+        var fg = contrastColor(bg);
+        var idTMParam = (it.controlado === true) ? "NULL" : String(it.id || "NULL");
+        var url = "AndonVirtual/PantallaAndon.aspx"
+                + "?idLinea="    + encodeURIComponent(ctx.idLinea || "")
+                + "&idWorkList=" + encodeURIComponent(ctx.idWorkList || "")
+                + "&idTiempoMuerto=" + idTMParam;
+
+        return {
+          icon: it.alarma ? '<i class="fas fa-bell"></i>' : undefined,
+          text: it.text || ("TM #" + it.id),
+          display: { background: bg, color: fg },
+          callback: function(){ startAndon(url); }
+        };
+      });
+      var fab = new FabMenu(items, {
+        loaderIcon: '<i class="fas fa-bell"></i>',
+        loaderText: 'ANDON',
+        loaderDisplay: { background:'#ff0000', color:'#fff' },
+        emptyStateText: 'SIN CATÁLOGO',
+        emptyStateDisplay: { background:'#999', color:'#fff' },
+        autoUniformWidth: true
+      });
+    }
+
+    function shouldShowAndon(){
+      try{
+        var p = new URLSearchParams(window.location.search);
+        var v = p.get('id');
+        return v && /^\d+$/.test(v);
+      } catch(e){ return false; }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){ if (shouldShowAndon()) initFab(); });
+    } else {
+      if (shouldShowAndon()) initFab();
+    }
+    </script>
+
+    <asp:ContentPlaceHolder ID="head" runat="server"></asp:ContentPlaceHolder>
+</head>
+<body onload="reloj()">
+    <form id="form1" runat="server" style="height:100%;">
+        <asp:Literal ID="litAndonConfig" runat="server" Mode="PassThrough" />
+
+        <div class="margen">
+            <div class="col-md-4">
+                <img src="/Linea/images/logobitnet2.png" alt="Logo" style="max-width: 250px; max-height: 150px; padding-right: 50px;" />
+                <asp:Image ID="Image2" runat="server" ImageUrl="/Linea/img/logoEmpresa.png" Width="180" Height="50" /> 
+            </div>
+            <div class="col-md-4 text-center">
+                <span class="fa-2x">
+                    <%= DateTime.Today.ToShortDateString() %>
+                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                    <label id="tiempo"></label>
+                </span>
+            </div>
+            <div class="col-md-4 text-center">
+                <asp:Label ID="lblLinea" runat="server" Text="Label" CssClass="fa-5x"></asp:Label>
+                <asp:Label ID="lblLadoLinea" runat="server" Text="Label" CssClass="fa-5x"></asp:Label>
+                <asp:Label ID="LabelVersion" runat="server" Text="Label"></asp:Label>
+            </div>
+            <p>&nbsp;</p>
+            <p>&nbsp;</p>
+            <div class="col-md-8">
+                <div class="fa-3x">
+                    <i class="fas fa-fingerprint text-info"></i>
+                    <div style="width: 90%; display: inline-block;" class="text-center"><%= Request.Cookies["app"]["usuario"] %></div>
+                    <hr style="color: black; border-top: 5px solid #646464;" />
+                </div>
+                <div class="text-center text-primary">
+                    <span class="fa-2x" style="color: #646464;">1.- Usuario</span>
+                </div>
+                <asp:HiddenField ID="hdImpresora1" runat="server" />
+                <asp:HiddenField ID="hdImpresora2" runat="server" />
+                <asp:HiddenField ID="hdImpresora3" runat="server" />
+                <asp:HiddenField ID="hdImpresora4" runat="server" />
+                <asp:HiddenField ID="hdScrap" runat="server" />
+                <asp:HiddenField ID="hdAlarma" runat="server" />
+            </div>
+
+            <div class="col-md-4 pull-right" style="height:89%; padding: 0px; background-color: #eeebeb;">
+                
+                <ul class="nav nav-tabs nav-justified nav-tabs-custom" role="tablist">
+                    <li role="presentation" class="active">
+                        <a href="#tabHxH" aria-controls="tabHxH" role="tab" data-toggle="tab">
+                            <i class="fas fa-chart-line"></i> HxH
+                        </a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#tabTM" aria-controls="tabTM" role="tab" data-toggle="tab">
+                            <i class="fas fa-clock"></i> TM
+                        </a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#tabWL" aria-controls="tabWL" role="tab" data-toggle="tab">
+                            <i class="fas fa-list-ol"></i> WL
+                        </a>
+                    </li>
+                    <li role="presentation">
+                        <a href="#tabKits" aria-controls="tabKits" role="tab" data-toggle="tab">
+                            <i class="fas fa-boxes"></i> Kits
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="tab-content tab-content-scroll">
+                    
+                    <div role="tabpanel" class="tab-pane active" id="tabHxH">
+                        <uc:HxH_Widget ID="ctrlHxH" runat="server" />
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="tabTM">
+                        <uc:TiempoMuerto_widget ID="ctrlTiempoMuerto" runat="server" />
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="tabWL">
+                        <uc:WorkList_widget ID="ctrlWorkList" runat="server" />
+                    </div>
+
+                    <div role="tabpanel" class="tab-pane" id="tabKits">
+                        <uc:Kits_widget ID="ctrlKits" runat="server" />
+                    </div>
+
+                    <section class="text-center" style="margin-top: 15px;">
+                        <asp:Literal ID="ltHTML" runat="server"></asp:Literal>
+                    </section>
+
+                </div>
+            </div>
+            
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </form>
+</body>
+</html>

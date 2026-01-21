@@ -1,0 +1,1 @@
+﻿Data Source=LAPTOP-CB0H7681\SQL16;Initial Catalog=Linea;Persist Security Info=True; User ID=linea;Password=linea*2019

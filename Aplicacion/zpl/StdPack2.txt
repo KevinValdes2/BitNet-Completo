@@ -1,0 +1,4 @@
+%BTW% /AF="\\newalpwbarten02\Sites\Saltillo_056\barcode_labels\P5_Container_6x4.btw"  /PRN="@impresoraNombre" /P /D="<Trigger File Name>" /C=1 /R=3
+%END%
+@nParte|@DescripcionProducto|@fechaImp|@stdPack|@serialBox|@NumeroEmpleado|@ladoProducto
+@nParte|@DescripcionProducto|@fechaImp|@stdPack|@serialBox|@NumeroEmpleado|@ladoProducto

@@ -1,0 +1,15 @@
+Ver.2.1.1************************************************************
+20/01/2019
+Se agregan modificaciones para las etiquetas de GM
+
+Ver.2.1************************************************************
+Se agrega la modificación de las etiquetas de FORD
+
+Ver.2.0************************************************************
+12/11/2018
+Se modificaron las etiquetas de GM con respecto a lo solicitado por el cliente
+
+Ver.1.9************************************************************
+17/09/2018 
+Se agregó un campo para validar si corresponde el codigo de la etiqueta impresa con
+el numero de parte de Voss

@@ -1,0 +1,56 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Andon.master.cs" Inherits="Andon" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="VOSS" />
+    <link rel="shortcut icon" href="~/images/favicon.ico" runat="server" />
+    <title>Administración Fractal</title>
+
+    <!-- ========================= CSS ========================= -->
+    <link href="<%= ResolveUrl("~/Aplicacion/AndonVirtual/libs/Content/bootstrap-5.3.5.min.css") %>" rel="stylesheet"/>
+    
+    <link href="<%= ResolveUrl("~/Aplicacion/AndonVirtual/libs/Content/all.min.css") %>" rel="stylesheet"/>
+
+    <!-- ================= Page-specific CSS ================= -->
+    <asp:ContentPlaceHolder ID="StylesPlaceHolder" runat="server" />
+
+    <!-- ================ Proyecto: Estilos Personalizados ================ -->
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+  </style>
+</head>
+
+<body>
+  <form id="form1" runat="server">
+
+    
+    <!-- Contenedor principal para el contenido específico de cada página -->
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <asp:ContentPlaceHolder ID="ContentPlaceHolderMPR" runat="server"></asp:ContentPlaceHolder>
+        </div>
+    </div>  
+    
+
+</form>
+
+    <!-- ========================= Vendor JS ========================= -->
+      <!-- jQuery -->
+      <script src="<%= ResolveUrl("~/Aplicacion/AndonVirtual/libs/Scripts/jquery-3.7.0.min.js") %>"></script>
+      
+      <script src="<%= ResolveUrl("~/Aplicacion/AndonVirtual/libs/Scripts/bootstrap-5.3.5.bundle.min.js") %>"></script>
+
+        <!-- ================ Proyecto: Scripts Personalizados ================ -->
+        <asp:ContentPlaceHolder ID="ScriptsPlaceHolder" runat="server" />
+
+
+
+</body>
+</html>

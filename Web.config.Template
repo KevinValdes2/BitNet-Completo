@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  For more information on how to configure your ASP.NET application, please visit
+  http://go.microsoft.com/fwlink/?LinkId=169433
+  -->
+<configuration>
+  <connectionStrings>
+  <!-- CONEXION PARA BASE DE DATOS LOCAL lineaCVG-->
+  <!-- JJCP-->
+    <!-- <add name="conexion" connectionString="Max pool Size=50000;Data Source=DESKTOP-JG370CJ\SQLEXPRESS; Initial Catalog=LineaCVG;user id=MESP5;password=Find@Way" providerName="System.Data.SqlClient" /> -->
+
+  <!-- PRODUCCION LEWIS con db bitnet05 -->
+    <!-- <add connectionString="Max pool Size = 50000;Data Source=LEWISPWSQL1\kpi;Initial Catalog=bitnet05;user id=MESP5; password=Find@Way" name="conexion" providerName="System.Data.SqlClient" /> -->
+
+  <!-- PRUEBAS SALT con db Linea -->
+    <!-- <add connectionString="Max pool Size = 50000;Data Source=LEWISPWSQL1\kpi;Initial Catalog=Linea;user id=MESP5; password=Find@Way" name="conexion" providerName="System.Data.SqlClient" /> -->
+	
+  <!-- DESCONOCIDO -->
+    <!-- <add connectionString="Max pool Size = 50000;Data Source=LEWISPWSQL1\kpi;Initial Catalog=InternalApplications;user id=linea; password=linea*2019" name="con" providerName="System.Data.SqlClient" /> -->
+  </connectionStrings>
+
+  <system.web>
+    <globalization 
+      requestEncoding="utf-8" 
+      responseEncoding="utf-8" 
+      fileEncoding="utf-8" 
+      culture="es-ES" 
+      uiCulture="es-ES" />
+
+    <httpRuntime maxRequestLength="20000" executionTimeout="999999" />
+
+    <!-- Página de error -->
+    <!-- En el parametro mode es "On" u "Off", es case sensitive -->
+    <customErrors mode="On" defaultRedirect="~/Error.aspx" />
+
+    <compilation debug="true" targetFramework="4.8" />
+
+    <sessionState timeout="30" />
+    <pages controlRenderingCompatibilityVersion="3.5" clientIDMode="AutoID" />
+  </system.web>
+
+  <system.web.extensions>
+    <scripting>
+      <webServices>
+        <!-- Característica maxJsonLength -->
+        <jsonSerialization maxJsonLength="50000000" />
+      </webServices>
+    </scripting>
+  </system.web.extensions>
+  
+  <system.webServer>
+    <!-- Característica directorio browsing -->
+    <directoryBrowse enabled="true" />
+
+    <!-- Ejecucion de codigo para guardar el error en la BD -->
+    <modules runAllManagedModulesForAllRequests="true">
+      <add name="ErrorLoggingModule" type="ErrorLoggingModule" />
+    </modules>
+  </system.webServer>
+</configuration>

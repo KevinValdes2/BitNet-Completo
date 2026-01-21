@@ -1,0 +1,11 @@
+Windows Registry Editor Version 5.00
+
+[HKEY_CLASSES_ROOT\appurl3]
+@="URL:AutoHotKey AppURL Protocol"
+"URL Protocol"=""
+
+[HKEY_CLASSES_ROOT\appurl3\DefaultIcon]
+[HKEY_CLASSES_ROOT\appurl3\shell]
+[HKEY_CLASSES_ROOT\appurl3\shell\open]
+[HKEY_CLASSES_ROOT\appurl3\shell\open\command]
+@="\"C:\\inetpub\\wwwroot\\Linea\\Aplicacion\\recursos\\conector3.bat\" \"%1\""

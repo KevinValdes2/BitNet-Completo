@@ -1,0 +1,147 @@
+/* Estilos para el header */
+header {
+    position: relative; /* Cambiamos a relative para que se comporte como un bloque normal */
+    text-align: center;
+    margin-bottom: 1.5rem; /* Espacio debajo del título */
+}
+
+/* Estilos generales del body */
+body {
+    margin: 0; /* Elimina el margen predeterminado */
+    font-family: Arial, sans-serif; /* Fuente predeterminada */
+    background-color: #f9f9f9; /* Color de fondo */
+    font-size: 1.25rem; /* Tamaño base de la fuente más grande (20px en base 16px) */
+    padding: 1rem; /* Espaciado interno */
+}
+
+/* Ocultar el footer */
+.footer {
+    display: none; /* Oculta el footer */
+}
+
+/* Estilos para la tabla principal */
+#Tabla {
+    width: 100%; /* Ancho de la tabla */
+    max-width: 90rem; /* Ancho máximo (1440px en base 16px) */
+    margin: 0 auto; /* Centra la tabla */
+    box-shadow: 0 0.25rem 0.5rem rgba(0, 0, 0, 0.1); /* Sombra sutil */
+    border-collapse: collapse; /* Une los bordes de las celdas */
+    background-color: white; /* Fondo blanco para la tabla */
+}
+
+/* Estilos para el contenedor de Excel */
+#Excel {
+    background-color: #ffffff; /* Fondo blanco */        
+    padding: 1rem; /* Espaciado interno reducido */
+    margin: 1rem auto; /* Margen exterior reducido */
+    max-width: 50rem; /* Ancho máximo reducido (480px en base 16px) */
+    max-height: 10rem; /* Ancho máximo reducido (480px en base 16px) */
+    text-align: center; /* Centrar el contenido */
+}
+
+/* Estilos para el encabezado de la tabla */
+#toolTable thead tr {
+    background-color: #337ab7; /* Color de fondo del encabezado */
+    color: white; /* Color del texto */
+    text-align: left; /* Alineación del texto */
+}
+
+/* Estilos para las celdas de la tabla */
+#toolTable th,
+#toolTable td {
+    padding: 1rem 1.25rem; /* Espaciado interno (16px y 20px) */
+    border-bottom: 1px solid #ddd; /* Borde inferior */
+    font-size: 1.2em; /* Tamaño de fuente un poco más grande */
+}
+
+/* Estilos para las filas pares */
+#toolTable tbody tr:nth-of-type(even) {
+    background-color: #f3f3f3; /* Color de fondo para filas pares */
+}
+
+/* Estilos para la última fila */
+#toolTable tbody tr:last-of-type {
+    border-bottom: 2px solid #009879; /* Borde inferior más grueso */
+}
+
+/* Efecto hover para las filas */
+#toolTable tbody tr:hover {
+    background-color: #f1f1f1; /* Color de fondo al pasar el mouse */
+    cursor: pointer; /* Cambia el cursor a pointer */
+}
+
+/* Estilos para los botones */
+.btn {
+    padding: 0.75rem 1rem; /* Espaciado interno (12px y 16px) */
+    font-size: 1em; /* Tamaño de la fuente (20px en base 16px) */
+    border: none; /* Sin bordes */
+    border-radius: 0.25rem; /* Bordes redondeados (4px) */
+    cursor: pointer; /* Cambia el cursor a pointer */
+    margin-right: 0.5rem; /* Margen derecho (8px) */
+    transition: background-color 0.3s ease; /* Transición suave */
+}
+
+/* Estilos para el botón primario */
+.btn-primary {
+    background-color: #007bff; /* Color de fondo */
+    color: white; /* Color del texto */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Color de fondo al pasar el mouse */
+}
+
+/* Estilos para el botón de peligro */
+.btn-danger {
+    background-color: #dc3545; /* Color de fondo */
+    color: white; /* Color del texto */
+}
+
+.btn-danger:hover {
+    background-color: #c82333; /* Color de fondo al pasar el mouse */
+}
+
+/* Estilos para el modal */
+.modal-content {
+    border-radius: 0.5rem; /* Bordes redondeados (8px) */
+    box-shadow: 0 0.3125rem 0.9375rem rgba(0, 0, 0, 0.2); /* Sombra más pronunciada */
+    border: none; /* Sin bordes */
+}
+
+/* Estilos para el encabezado del modal */
+.modal-header {
+    background-color: #009879; /* Color de fondo */
+    color: white; /* Color del texto */
+    border-bottom: none; /* Sin borde inferior */
+    padding: 1.25rem; /* Espaciado interno (20px) */
+    border-top-left-radius: 0.5rem; /* Bordes redondeados (8px) */
+    border-top-right-radius: 0.5rem; /* Bordes redondeados (8px) */
+}
+
+/* Estilos para el título del modal */
+.modal-title {
+    font-size: 1.5em; /* Tamaño de la fuente más grande */
+    margin: 0; /* Elimina el margen predeterminado */
+}
+
+/* Estilos para el cuerpo del modal */
+.modal-body .form-group {
+    margin-bottom: 1.25rem; /* Margen inferior (20px) */
+}
+
+.modal-body .form-control {
+    width: 100%; /* Ancho completo */
+    padding: 0.75rem; /* Espaciado interno (12px) */
+    border: 1px solid #ddd; /* Borde */
+    border-radius: 0.25rem; /* Bordes redondeados (4px) */
+    font-size: 1em; /* Tamaño de la fuente */
+}
+
+/* Estilos para el pie del modal */
+.modal-footer {
+    border-top: none; /* Sin borde superior */
+    padding: 1.25rem; /* Espaciado interno (20px) */
+    background-color: #f9f9f9; /* Color de fondo */
+    border-bottom-left-radius: 0.5rem; /* Bordes redondeados (8px) */
+    border-bottom-right-radius: 0.5rem; /* Bordes redondeados (8px) */
+}

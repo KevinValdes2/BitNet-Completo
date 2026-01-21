@@ -1,0 +1,1 @@
+@ProdOrderNumber|@PartNumber|@PartDescription|@Quantity|P|@ConsecutivePiece|@IsScrap

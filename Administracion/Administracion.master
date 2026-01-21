@@ -1,0 +1,402 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Administracion.master.cs" Inherits="Administracion" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="VOSS" />
+    <title>Administración Fractal</title>
+
+    <!-- ========================= Vendor CSS ========================= -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/css/bootstrap-datepicker.min.css" rel="stylesheet"/>
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet"/>
+    <!-- DataTables Buttons CSS -->
+    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css" rel="stylesheet" />
+    <!-- bootstrap-multiselect -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/1.1.2/css/bootstrap-multiselect.min.css">
+
+    <!-- ================= Page-specific CSS ================= -->
+    <asp:ContentPlaceHolder ID="StylesPlaceHolder" runat="server" />
+
+    <!-- ================ Proyecto: Estilos Personalizados ================ -->
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      /* Estilo mejorado para el Navbar */
+      .navbar {
+          background-color: #337ab7;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          padding: 0.5rem 1rem;
+      }
+      
+      .navbar-brand {
+          font-weight: bold;
+      }
+      
+      .navbar > .container > .navbar-collapse > .navbar-nav > .nav-item > .nav-link,
+      .navbar-brand,
+      .navbar-nav > .nav-item > .nav-link {
+          color: white !important;
+      }
+      
+      .nav-item {
+          margin: 0 2px;
+      }
+      
+      .nav-link {
+          padding: 0.7rem 1rem !important;
+          border-radius: 4px;
+          transition: all 0.3s ease;
+      }
+      
+      .nav-link:hover {
+          background-color: rgba(255, 255, 255, 0.1);
+          transform: translateY(-2px);
+      }
+      
+      /* Mejoras de los dropdowns */
+      .dropdown-menu {
+          border: none;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          border-radius: 8px;
+          padding: 10px 0;
+          margin-top: 10px !important;
+          background-color: white;
+      }
+      
+      /* Corregido: Color del texto en los menús desplegables */
+      .dropdown-item {
+          padding: 8px 20px;
+          transition: background-color 0.2s;
+          color: #333 !important; /* Texto oscuro para los elementos del dropdown */
+      }
+      
+      .dropdown-item:hover {
+          background-color: #f8f9fa;
+      }
+      
+      /* Corregido: Ícono dentro de los elementos del menú */
+      .dropdown-item i {
+          width: 20px;
+          margin-right: 8px;
+          text-align: center;
+          color: #6c757d;
+      }
+      
+      /* Corregido: Estilo para los encabezados del dropdown */
+      .dropdown-header {
+          font-weight: bold;
+          color: #6c757d !important;
+          padding: 8px 20px;
+      }
+      
+      /* Indicadores de página activa */
+      .dropdown-item.active {
+          background-color: rgba(52, 152, 219, 0.1);
+          font-weight: bold;
+          color: #3498db !important;
+      }
+      
+      .active-parent {
+          background-color: rgba(255, 255, 255, 0.1);
+      }
+      
+      /* Responsive */
+      @media (max-width: 992px) {
+          .navbar-collapse {
+              background-color: #2c3e50;
+              padding: 1rem;
+              border-radius: 0 0 10px 10px;
+              box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+          }
+          
+          .dropdown-menu {
+              border: none;
+              background-color: white; /* Asegurando fondo blanco para dispositivos móviles */
+              box-shadow: none;
+          }
+          
+          /* Corregido: Color de texto para menús en móviles */
+          .dropdown-menu .dropdown-item {
+              color: #333 !important;
+          }
+          
+          .dropdown-menu .dropdown-header {
+              color: #6c757d !important;
+          }
+          
+          .mega-menu .row {
+              flex-direction: column;
+          }
+          
+          .mega-menu .col-md-6 {
+              width: 100%;
+              padding: 0;
+          }
+          
+          .navbar-nav .dropdown-menu {
+              position: static;
+              float: none;
+          }
+      }
+      
+      /* Corrección para el menú de reportes en columnas */
+      .dropdown-menu-lg-end .container {
+          width: 100%;
+          max-width: 600px;
+          padding: 0;
+      }
+      
+      .dropdown-menu-lg-end .row {
+          margin: 0;
+      }
+      
+      .dropdown-menu-lg-end .col-md-6 {
+          padding: 0 10px;
+      }
+  </style>
+<style>
+  /* Definimos color de fondo según el tipo, usando una custom property */
+  .colored-toast.swal2-icon-success  { --toast-color: var(--success); }
+  .colored-toast.swal2-icon-error    { --toast-color: var(--danger);  }
+  .colored-toast.swal2-icon-warning  { --toast-color: var(--warning); }
+  .colored-toast.swal2-icon-info     { --toast-color: var(--info);    }
+  .colored-toast.swal2-icon-question { --toast-color: var(--primary); }
+
+  /* Aplicamos el mismo color al popup y al icono */
+  .colored-toast {
+    background-color: var(--toast-color) !important;
+    border-radius: var(--border-radius, 0.75rem) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+    font-weight: 500;
+    /* Mejora la legibilidad del texto */
+    font-size: 0.9rem;
+    /* Asegura que el texto sea blanco en todos los elementos */
+    color: #fff !important;
+  }
+
+  /* Estilo para el icono */
+  .colored-toast .swal2-icon {
+    background-color: var(--toast-color) !important;
+    border-color: var(--toast-color) !important;
+    color: #fff !important;
+    /* Mejora la visibilidad del icono */
+    filter: brightness(1.1);
+  }
+
+  /* Específico para cada tipo de icono */
+  .colored-toast .swal2-icon.swal2-success [class^='swal2-success-line'],
+  .colored-toast .swal2-icon.swal2-success .swal2-success-ring {
+    border-color: #fff !important;
+  }
+
+  .colored-toast .swal2-icon.swal2-error [class^='swal2-x-mark-line'] {
+    background-color: #fff !important;
+  }
+
+  .colored-toast .swal2-icon.swal2-warning {
+    border-color: var(--toast-color) !important;
+    color: #fff !important;
+  }
+
+  .colored-toast .swal2-icon.swal2-info {
+    border-color: var(--toast-color) !important;
+    color: #fff !important;
+  }
+
+  .colored-toast .swal2-icon.swal2-question {
+    border-color: var(--toast-color) !important;
+    color: #fff !important;
+  }
+
+  /* Título siempre blanco */
+  .colored-toast .swal2-title {
+    color: #fff !important;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  /* Contenido del mensaje también blanco */
+  .colored-toast .swal2-html-container {
+    color: #fff !important;
+    opacity: 0.95;
+  }
+
+  /* Barra de progreso siempre blanca */
+  .colored-toast .swal2-timer-progress-bar {
+    background: rgba(255, 255, 255, 0.9) !important;
+    height: 3px !important;
+  }
+
+  /* Botón de cerrar (si existe) */
+  .colored-toast .swal2-close {
+    color: #fff !important;
+    font-weight: bold;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+  }
+
+  .colored-toast .swal2-close:hover {
+    opacity: 1;
+  }
+
+  /* Animación suave para la aparición */
+  .colored-toast {
+    animation: slideInRight 0.3s ease-out;
+  }
+
+  @keyframes slideInRight {
+    from {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+
+</style>
+</head>
+
+<body>
+  <form id="form1" runat="server">
+    <asp:ScriptManager ID="ScriptManager1" runat="server" />
+    
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <!-- Menú de navegación -->
+    <nav id="navBarReporteo" class="navbar navbar-expand-lg sticky-top" runat="server">
+      <div class="container">
+        <a class="navbar-brand" href="Default.aspx"></a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="main-navbar">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+            <!-- Inicio -->
+            <li class="nav-item">
+              <a class="nav-link" href="../Default.aspx">
+                <i class="fa fa-home"></i> Inicio
+              </a>
+            </li>
+
+            <!-- Catálogos dinámicos -->
+            <li class="nav-item dropdown" runat="server" id="liCatalogos">
+              <a class="nav-link dropdown-toggle" href="#" id="catalogosDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-folder"></i> Catálogos
+              </a>
+              <ul class="dropdown-menu" runat="server" id="catalogosMenu" aria-labelledby="catalogosDropdown"></ul>
+            </li>
+
+            <!-- Reportes dinámicos -->
+            <li class="nav-item dropdown" runat="server" id="liReportes">
+              <a class="nav-link dropdown-toggle" href="#" id="reportesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-chart-pie"></i> Reportes
+              </a>
+              <ul class="dropdown-menu" runat="server" id="reportesMenu" aria-labelledby="reportesDropdown"></ul>
+            </li>
+
+            <!-- Administración / Configuración dinámica -->
+            <li class="nav-item dropdown" runat="server" id="liConfig">
+              <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-user-shield"></i> Administración
+              </a>
+              <ul class="dropdown-menu" runat="server" id="configMenu" aria-labelledby="adminDropdown"></ul>
+            </li>
+          </ul>
+
+          <!-- Perfil de usuario -->
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fa fa-user-circle me-1"></i>
+                <%= Request.Cookies["login"] != null && Request.Cookies["login"]["usuario"] != null ? Request.Cookies["login"]["usuario"] : "Usuario" %>
+              </a>
+              <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                <li>
+                  <asp:LinkButton ID="salirLb" runat="server" OnClick="salirLb_Click" CausesValidation="false" CssClass="dropdown-item">
+                    <i class="fa fa-sign-out-alt"></i> Cerrar sesión
+                  </asp:LinkButton>
+                </li>
+              </ul>
+            </li>
+          </ul>
+
+          <!-- Versión -->
+          <span class="navbar-text ms-3">
+            <asp:Label ID="lblVersion" runat="server" CssClass="badge bg-light text-dark"></asp:Label>
+          </span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Contenido principal -->
+    <div class="container-fluid">
+      <div class="row justify-content-center">
+        <asp:ContentPlaceHolder ID="ContentPlaceHolderMPR" runat="server"></asp:ContentPlaceHolder>
+      </div>
+    </div>
+  </form>
+</body>
+
+
+</form>
+
+    <!-- ========================= Vendor JS ========================= -->
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.10.0/js/bootstrap-datepicker.min.js"></script>
+  <!-- DataTables JS versión 1.13.6 -->
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+  <!-- date-eu.js para DD/MM/YYYY -->
+  <script src="https://cdn.datatables.net/plug-ins/1.11.5/sorting/date-eu.js"></script>
+  <!-- Chart.js y plugin DataLabels -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0/dist/chartjs-plugin-datalabels.min.js"></script>
+  <!-- DataTables Buttons JS -->
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
+  <!-- Excel export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+    <!-- bootstrap-multiselect JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-multiselect/1.1.2/js/bootstrap-multiselect.min.js"></script>
+
+
+    <!-- ================ Proyecto: Scripts Personalizados ================ -->
+    <asp:ContentPlaceHolder ID="ScriptsPlaceHolder" runat="server" />
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    var current = window.location.pathname.split('/').pop(); // obtiene el nombre del archivo actual
+    document.querySelectorAll('.dropdown-item').forEach(function(link) {
+        var href = link.getAttribute('href');
+        if (href && current && href.endsWith(current)) {
+        link.classList.add('active');
+        // busca el padre dropdown
+        var parent = link.closest('.dropdown');
+        if (parent) {
+            var toggle = parent.querySelector('.dropdown-toggle');
+            if (toggle) toggle.classList.add('active-parent');
+        }
+        }
+    });
+    });
+    </script>
+</body>
+</html>

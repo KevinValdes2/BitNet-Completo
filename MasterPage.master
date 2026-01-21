@@ -1,0 +1,244 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
+    <title>Administracion Fractal</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Font Awesome CSS -->
+    <link href="css/font-awesome.css" rel="stylesheet" />
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="js/jquery.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="js/bootstrap.min.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
+
+    <style>
+        html {
+            position: relative;
+            min-height: 100%;
+        }
+
+        body {
+            margin-bottom: 60px; /* Margin bottom by footer height */
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        .enlaze { color: white; }
+
+        .footer {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 60px; /* Fixed height of the footer */
+            background-color: #f5f5f5;
+        }
+
+        .iconos {
+            padding-left: 10px;
+            margin: 30px 0 0;
+            border-bottom: 1px solid #eee;
+            background-color: #337ab7;
+        }
+
+        .operaciones {
+            padding: 5px 25px;
+            margin: 0;
+            border-bottom: 1px solid #eee;
+            background-color: #337ab7;
+        }
+
+        .navbar-default {
+            background-color: #337ab7;
+        }
+
+        .navbar-default .navbar-nav > li > a {
+            color: white;
+        }
+
+        @media (max-width: 767px) {
+            .navbar-default .navbar-nav .open .dropdown-menu > li > a {
+                color: white;
+                background-color: transparent;
+            }
+        }
+
+        /* Dropdown enhancements */
+        .dropdown-menu {
+            border-radius: 4px;
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+        }
+
+        .dropdown-menu > li > a {
+            padding: 8px 20px;
+        }
+
+        .dropdown-menu > li > a:hover {
+            background-color: #f5f5f5;
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            margin: 9px 0;
+            background-color: #e5e5e5;
+        }
+
+        .dropdown-header {
+          font-weight: bold;
+          color: #6c757d !important;
+          padding: 8px 20px;
+        }
+
+        /* Icon spacing */
+        .navbar-nav > li > a > i,
+        .dropdown-menu > li > a > i {
+            margin-right: 8px;
+        }
+
+        /* Version info styling */
+        .version-info {
+            color: rgba(255,255,255,0.7);
+            margin-top: 15px;
+            font-size: 12px;
+        }
+    </style>
+
+    <style>
+        .navbar-brand {
+        display: flex;
+        align-items: center;
+        padding: 0;   
+        }
+        .navbar-brand img {
+            display: block;
+        }
+    </style>
+
+    <script>
+        // Funciones para mostrar mensajes
+        function actualizar() { alert("Registro Modificado"); }
+        function guardar()    { alert("Registro Guardado"); }
+        function eliminar()   { alert("Registro Eliminado"); }
+        function buscar(url, titulo) {
+            window.open(url, titulo, "scrollbars=yes,height=550,width=1000");
+        }
+    </script>
+
+    <asp:ContentPlaceHolder runat="server" ID="scripts" />
+    <meta name="description" content="VOSS" />
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <!-- Menú -->
+        <div id="MenuMaster" style="width:100%;">
+            <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
+                <div class="container">
+
+                    <!-- Botón de menú para móviles -->
+                    <div class="navbar-header">
+                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
+                            <span class="sr-only">Toggle Navigation</span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                            <span class="icon-bar"></span>
+                        </button>
+
+                        <!-- Logo con clase navbar-brand -->
+                        <a class="navbar-brand" href="<%= ResolveUrl(Routes.General.Home.Url) %>">
+                            <img alt="logo" src="/Linea/images/logobitnet2.png" width="100" height="30" />
+                        </a>
+                    </div>
+
+                    <div class="navbar-collapse collapse">
+                        <ul class="nav navbar-nav navbar-left">
+
+                            <!-- Inicio -->
+                            <li id="inicio" runat="server" class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="fa fa-home"></i>
+                                    <%= Routes.General.Home.Title %>
+                                    <b class="caret"></b>
+                                </a>
+                                <ul id="inicioMenu" runat="server" class="dropdown-menu">
+                                    <!-- Se cargará dinámicamente -->
+                                </ul>
+                            </li>
+
+                            <!-- Catálogos -->
+                            <li id="liCatalogos" runat="server" class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="fa fa-folder-o"></i> Catálogos
+                                    <b class="caret"></b>
+                                </a>
+                                <ul id="catalogosMenu" runat="server" class="dropdown-menu">
+                                    <!-- Se cargarán dinámicamente -->
+                                </ul>
+                            </li>
+
+                            <!-- Reportes -->
+                            <li id="liReportes" runat="server" class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="fa fa-pie-chart"></i> Reportes
+                                    <b class="caret"></b>
+                                </a>
+                                <ul id="reportesMenu" runat="server" class="dropdown-menu">
+                                    <!-- Se cargarán dinámicamente -->
+                                </ul>
+                            </li>
+
+                            <!-- Configuración -->
+                            <li id="liConfig" runat="server" class="dropdown">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                    <i class="fa fa-gears"></i> Configuración
+                                    <b class="caret"></b>
+                                </a>
+                                <ul id="configMenu" runat="server" class="dropdown-menu">
+                                    <!-- Se cargarán dinámicamente -->
+                                </ul>
+                            </li>
+
+                        </ul>
+
+                        <div class="version-info navbar-right">
+                            <asp:Label ID="lblVersion" runat="server" CssClass="version-info" ToolTip="" />
+                        </div>
+                    </div>
+
+                </div>
+            </nav>
+        </div>
+
+        <!-- Contenido principal -->
+        <div>
+            <div id="menuIconos" class="iconos">
+                <br />
+            </div>
+            <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <p class="text-muted">
+                    <strong>Usuario:</strong>
+                    <%= Request.Cookies["login"]["usuario"] ?? "undefined" %>
+                    &nbsp;&nbsp;
+                    <strong>Perfil:</strong>
+                    <%= Request.Cookies["login"]["perfil"] ?? "undefined" %>
+                </p>
+            </div>
+        </footer>
+
+    </form>
+</body>
+</html>

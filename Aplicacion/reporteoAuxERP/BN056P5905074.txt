@@ -1,0 +1,9 @@
+905074|18-73376-000|handle with shift|1|P|1|0
+905074|18-73376-000|handle with shift|1|P|2|0
+905074|18-73376-000|handle with shift|0|P|3|1
+905074|18-73376-000|handle with shift|0|P|4|1
+905074|18-73376-000|handle with shift|0|P|5|1
+905074|18-73376-000|handle with shift|1|P|6|0
+905074|18-73376-000|handle with shift|1|P|7|0
+905074|18-73376-000|handle with shift|1|P|8|0
+905074|18-73376-000|handle with shift|1|P|9|0

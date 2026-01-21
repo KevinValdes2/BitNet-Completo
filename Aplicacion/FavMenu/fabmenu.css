@@ -1,0 +1,165 @@
+/* =========================
+   FAB MENU – Estilos base
+   ========================= */
+
+/* CONTENEDOR EN COLUMNA (arriba) — items arriba, loader abajo */
+.fab-wrapper{
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1060;
+  display: flex;
+  flex-direction: column;     /* items arriba, loader abajo */
+  align-items: flex-end;      /* pegados al borde derecho */
+  user-select: none;
+
+  /* Permite clics a lo que está detrás salvo en hijos visibles */
+  pointer-events: none;
+}
+
+/* BOTONES: centrado perfecto (vertical y horizontal) */
+.fab-wrapper .fab-toggle,
+.fab-wrapper .fab-item{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 56px;
+  width: auto;
+  padding: 0 16px;
+  border-radius: 28px;
+  border: 0;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,.16), 0 2px 8px rgba(0,0,0,.12);
+  font-size: 18px;
+  line-height: normal;
+  text-align: center;
+  white-space: nowrap;
+  max-width: 90vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Loader por defecto (puedes sobrescribir con loaderDisplay en JS) */
+.fab-wrapper .fab-toggle{
+  background: #337ab7;
+  color: #fff;
+  font-weight: 600;
+
+  /* El loader sí recibe eventos */
+  pointer-events: auto;
+}
+
+/* ITEMS: colapsados por defecto para NO ocupar espacio ni bloquear clics */
+.fab-wrapper .fab-item{
+  /* layout */
+  max-height: 0;              /* colapsa altura */
+  margin: 0;                  /* sin margen al estar oculto */
+  overflow: hidden;           /* oculta contenido durante colapso */
+  visibility: hidden;         /* fuera de hit-testing y foco */
+
+  /* animación/estado visual */
+  opacity: 0;
+  transform: translateY(8px) scale(.98);
+
+  /* no reciben eventos al estar ocultos */
+  pointer-events: none;
+
+  /* transiciones suaves */
+  transition:
+    opacity .2s ease,
+    transform .2s ease,
+    max-height .2s ease,
+    margin .2s ease,
+    visibility 0s linear .2s; /* visible al final de la animación inversa */
+}
+
+/* Fallback universal: abre por .hovering o .open (FF 66 incluido) */
+.fab-wrapper.hovering .fab-item,
+.fab-wrapper.open .fab-item{
+  max-height: 56px;
+  margin-bottom: 10px;
+  visibility: visible;
+  transition:
+    opacity .2s ease,
+    transform .2s ease,
+    max-height .2s ease,
+    margin .2s ease,
+    visibility 0s;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* También abre por foco (teclado/clic) sin :has() */
+.fab-wrapper:focus-within .fab-item{
+  max-height: 56px;
+  margin-bottom: 10px;
+  visibility: visible;
+  transition:
+    opacity .2s ease,
+    transform .2s ease,
+    max-height .2s ease,
+    margin .2s ease,
+    visibility 0s;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Mejora progresiva: hover puro CSS si el motor soporta :has() */
+@supports selector(.fab-wrapper:has(.fab-toggle:hover)) {
+  .fab-wrapper:has(.fab-toggle:hover) .fab-item,
+  .fab-wrapper:has(.fab-item:hover) .fab-item{
+    max-height: 56px;
+    margin-bottom: 10px;
+    visibility: visible;
+    transition:
+      opacity .2s ease,
+      transform .2s ease,
+      max-height .2s ease,
+      margin .2s ease,
+      visibility 0s;
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+  }
+}
+
+
+/* ICONO + TEXTO: espaciado solo si hay ambos */
+.fab-wrapper .fab-ico{ 
+  display: inline-block; 
+  vertical-align: middle; 
+  line-height: 1; 
+}
+.fab-wrapper .fab-ico + .fab-txt{ 
+  margin-left: 10px; 
+}
+
+.fab-wrapper .fab-txt{
+  display: inline-block;
+  vertical-align: middle;
+  line-height: 1;
+  font-weight: 600;           /* texto siempre bold */
+}
+
+/* Evita que contenido interno bloquee el click */
+.fab-wrapper .fab-item > *,
+.fab-wrapper .fab-toggle > *{
+  pointer-events: none;
+}
+
+/* Enfoque accesible */
+.fab-wrapper .fab-toggle:focus,
+.fab-wrapper .fab-item:focus{
+  box-shadow: 0 0 0 3px rgba(51,122,183,.25), 0 2px 4px rgba(0,0,0,.16);
+}
+
+/* Respeto a usuarios con reducción de movimiento */
+@media (prefers-reduced-motion: reduce){
+  .fab-wrapper .fab-item{
+    transition: none;
+  }
+}

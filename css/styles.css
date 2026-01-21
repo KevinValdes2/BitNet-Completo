@@ -1,0 +1,149 @@
+/* styles.css */
+
+body, html {
+    height: 100%;
+    margin: 0;
+}
+
+.panel-heading {
+    font-size: 1.5em;
+    font-weight: bold;
+}
+
+padings {
+    padding: 0 20px;
+}
+
+.table th, .table td {
+    text-align: center;
+    padding: 10px;
+}
+
+.efficiency {
+    font-weight: bold;
+}
+
+    .efficiency.green {
+        color: green;
+    }
+
+    .efficiency.red {
+        color: red;
+    }
+
+.green-box {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    font-size: 1.5em;
+    border-radius: 10px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 20px; /* Elimina el padding superior e inferior */
+    background-color: white;
+}
+
+.gray-background {
+    background-color: white;
+    padding: 10px;
+    margin-top: 0; /* Elimina el margen superior */
+}
+
+.custom-background {
+    background-color: white;
+    padding: 10px;
+    margin-top: 5px; /* Puedes ajustar este margen según necesites */
+}
+
+.form {
+    background-color: white;
+    height: 100%;
+}
+
+.gray-table {
+    background-color: #f0f0f0;
+}
+
+.table-responsive {
+    overflow-y: auto;
+    max-height: 800px;
+}
+
+.header-spacer {
+    height: 20px; /* Ajusta el espacio según lo necesites entre el encabezado y el contenido siguiente */
+}
+
+.production-table-container {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.production-table {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+    .production-table table {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border: none;
+    }
+
+        .production-table table thead {
+            flex: 0 0 auto;
+        }
+
+        .production-table table tbody {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .production-table table tr {
+            flex: 1;
+            display: flex;
+        }
+
+        .production-table table td, .production-table table th {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+        }
+
+        .production-table table.table-bordered {
+            border: none;
+        }
+
+        .ancho {
+            width: 40%;
+        }
+
+.letra {
+    font-size: 54px;
+}
+
+.maintenance-table-container {
+    margin-left: auto; /* Mover la tabla de mantenimiento a la derecha */
+    margin-top: 20px; /* Espacio adicional entre la tabla y otros elementos */
+}
+
+.maintenance-table {
+    margin: 0; /* Eliminar el margen predeterminado */
+    width: 65%;
+    align-content: end;
+}
+
+    .maintenance-table th, .maintenance-table td {
+        text-align: center; /* Alineación del texto a la izquierda */
+        padding: 10px; /* Espaciado interno */
+    }

@@ -1,0 +1,119 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Apendice.master.cs" Inherits="Apendice" %>
+<!DOCTYPE html>
+<html lang="es">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="VOSS" />
+    <title>Apendices</title>
+
+    <!-- ========================= Vendor CSS ========================= -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+
+    <!-- ================= Page-specific CSS ================= -->
+    <asp:ContentPlaceHolder ID="StylesPlaceHolder" runat="server" />
+
+    <!-- ================ Proyecto: Estilos Personalizados ================ -->
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      :root {
+        --primary: #3a86ff;
+        --primary-dark: #145dc4;
+        --info: #4cc9f0;
+        --success: #2dc653;
+        --success-dark: #27ae60;
+        --danger: #e63946;
+        --warning: #ffc300;
+        --light: #f8f9fa;
+        --dark: #212529;
+        --gray: #6c757d;
+        --gray-light: #e9ecef;
+        --gray-dark: #343a40;
+        --border: #dee2e6;
+        --body-bg: #edf0f6;
+        --border-radius: 0.75rem;
+        --shadow: rgba(0, 0, 0, 0.1);
+        --transition-default: all 0.15s ease-in-out;
+      }
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: var(--body-bg);
+        font-family: 'Segoe UI', sans-serif;
+      }
+      .fs-titulo   { font-size: 6rem; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+<form id="form1" runat="server">
+    <div class="container-fluid">
+        <div class="row justify-content-center">
+            <div class="col-12 px-4">
+                <!-- Encabezado -->
+                <div class="row align-items-center py-2">
+                    <div class="col-3 d-flex align-items-center">
+                        <img src="/Linea/img/logoEmpresa.png" alt="Logo Empresa" class="img-fluid me-2" style="width: 45%; height: auto;" />
+                        <img src="/Linea/img/BITNET.png" alt="Logo Sistema" class="img-fluid" style="width: 45%; height: auto;" />
+                    </div>
+                    <div class="col-6 text-center">
+                        <h1 class="fs-titulo text-uppercase text-dark">UBE 2750-RH</h1>
+                    </div>
+                    <div class="col-3 text-end fs-sub text-dark">
+                        <span id="fechaHoraActual" class="fw-semibold fs-1">dddd dd/MM/yyyy hh:mm:ss tt</span>
+                    </div>
+                </div>
+
+                <div class="row justify-content-center">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolderMPR" runat="server"></asp:ContentPlaceHolder>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================= Vendor JS ========================= -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script type="text/javascript">
+      (function () {
+        'use strict';
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+        function actualizarReloj() {
+          var lbl = document.getElementById('fechaHoraActual');
+          if (!lbl) return;
+
+          var ahora = new Date();
+          var dias = ['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+
+          var horas = ahora.getHours();
+          var ampm  = horas >= 12 ? 'PM' : 'AM';
+          horas = horas % 12; horas = horas ? horas : 12;
+
+          var minutos = ahora.getMinutes();
+          var segundos = ahora.getSeconds();
+
+          var dia = pad(ahora.getDate());
+          var mes = pad(ahora.getMonth() + 1);
+          var anio = ahora.getFullYear();
+
+          lbl.textContent =
+            dias[ahora.getDay()] + ' ' +
+            dia + '/' + mes + '/' + anio + ' ' +
+            pad(horas) + ':' + pad(minutos) + ':' + pad(segundos) + ' ' + ampm;
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+          actualizarReloj();
+          setInterval(actualizarReloj, 1000);
+        });
+      })();
+    </script>
+
+    <!-- ================ Scripts por página ================ -->
+    <asp:ContentPlaceHolder ID="ScriptsPlaceHolder" runat="server" />
+</form>
+</body>
+</html>

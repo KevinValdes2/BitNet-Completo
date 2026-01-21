@@ -1,0 +1,52 @@
+## Ignora el archivo Web.config para no quitar la conexion de la BD al pull git
+Web.config
+
+## Ignora los archivos dentro de la carpeta
+/imagenesMoldes/*
+
+
+## Ignora los archivos de configuración de la IDE
+.vs/
+*.user
+*.suo
+
+## Ignora los archivos de compilación
+# bin/
+# obj/
+
+## Ignora las carpetas generadas por paquetes NuGet
+# *.nupkg
+# *.nuspec
+# packages/
+
+## Ignora los archivos de configuración temporales
+*.swp
+*.log
+*.tmp
+
+## Ignora los archivos de configuración de Rider y Resharper
+.idea/
+*.DotSettings.user
+
+## Ignora los archivos de configuración de Visual Studio Code
+.vscode/
+
+## Ignora las dependencias instaladas por npm o yarn
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+## Ignora los archivos de configuración de los servidores locales
+*.vspscc
+*.vssscc
+
+## Ignora los archivos de configuración de seguridad
+*.key
+*.pfx
+*.cer
+*.crt
+*.der
+
+# Ignora las carpetas de migraciones
+Migrations/

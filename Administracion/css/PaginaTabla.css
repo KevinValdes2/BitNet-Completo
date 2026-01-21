@@ -1,0 +1,356 @@
+/* ==========================================================================
+   1. VARIABLES GLOBALES
+   --------------------------------------------------------------------------
+   1.1 Paleta de colores
+   1.2 Espaciados, bordes y sombras
+   1.3 Transiciones
+   ========================================================================== */
+:root {
+  /* 1.1 Paleta de colores */
+  --primary:      #3a86ff;
+  --primary-dark: #145dc4;
+  --info:         #4cc9f0;
+  --success:      #2dc653;
+  --success-dark: #27ae60;
+  --danger:       #e63946;
+  --warning:      #ffc300;
+  --light:        #f8f9fa;
+  --dark:         #212529;
+  --gray:         #6c757d;
+  --gray-light:   #e9ecef;
+  --gray-dark:    #343a40;
+
+  /* 1.2 Espaciados, bordes y sombras */
+  --border:            #dee2e6;
+  --body-background:   #edf0f6;
+  --shadow:            rgba(0, 0, 0, 0.1);
+  --border-radius:     0.75rem;
+
+  /* 1.3 Transiciones */
+  --transition:        all 0.15s ease-in-out;
+}
+
+
+/* ==========================================================================
+   2. ESTILOS BASE
+   --------------------------------------------------------------------------
+   2.1 Tipografía y fondo
+   ========================================================================== */
+body {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--body-background);
+}
+
+
+/* ==========================================================================
+   3. TIPOGRAFÍA Y ENCABEZADOS
+   --------------------------------------------------------------------------
+   3.1 Títulos de sección
+   ========================================================================== */
+.page-title {
+  color: var(--dark);
+  font-weight: 700;
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background-color: var(--primary);
+  border-radius: 2px;
+}
+
+
+/* ==========================================================================
+   4. COMPONENTES
+   --------------------------------------------------------------------------
+   4.1 Botones
+   4.2 Contenedor principal
+   4.3 Tablas genéricas
+   4.4 DataTables
+   4.5 Tooltips de ordenación
+   4.6 Toasts (SweetAlert2)
+   ========================================================================== */
+
+/* 4.1 Botones */
+.btn {
+  color: var(--light);
+  font-weight: bold;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  transition: var(--transition);
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.08);
+  border: none;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+.btn-add {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+.btn-add:hover {
+  background-color: var(--success-dark);
+  border-color: var(--success-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 0.25rem 0.5rem rgba(25, 135, 84, 0.2);
+}
+
+.btn i {
+  margin-right: 0.5rem;
+}
+
+.icon-edit {
+  color: var(--primary) !important;
+}
+.icon-delete {
+  color: var(--danger) !important;
+}
+
+/* Botón de dropdown en tabla */
+.btn-dropdown-menu-tabla {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: transparent;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  outline: none;
+}
+.btn-dropdown-menu-tabla:hover {
+  background-color: var(--light);
+}
+.btn-dropdown-menu-tabla:active {
+  background-color: var(--gray-light);
+}
+.btn-dropdown-menu-tabla:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.btn-dropdown-menu-tabla i {
+  font-size: 1rem;
+  transition: transform 0.2s ease;
+  transform: rotate(90deg); /* Opcional: rotación del icono */
+}
+
+
+/* 4.2 Contenedor principal */
+.container-container {
+  background: white;
+  border-radius: var(--border-radius);
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border);
+  position: relative;
+  margin: 0 auto;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+
+/* 4.3 Tablas genéricas */
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background-color: var(--primary);
+  color: var(--light);
+  font-weight: bold;
+  border-bottom: none;
+  padding: 0.85rem 1.25rem;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  position: relative;
+  transition: background-color 0.2s ease;
+  vertical-align: middle;
+}
+.table thead th:first-child {
+  border-top-left-radius: var(--border-radius);
+}
+.table thead th:last-child {
+  border-top-right-radius: var(--border-radius);
+}
+.table tbody tr:last-child td:first-child {
+  border-bottom-left-radius: var(--border-radius);
+}
+.table tbody tr:last-child td:last-child {
+  border-bottom-right-radius: var(--border-radius);
+}
+.table thead th:hover {
+  background-color: var(--primary-dark);
+}
+.table thead .sorting_asc:after,
+.table thead .sorting_desc:after {
+  color: var(--light);
+}
+.table td {
+  padding: 0.85rem 1.25rem;
+  vertical-align: middle;
+  border-top: 1px solid var(--gray-light);
+  font-size: 0.95rem;
+  color: var(--dark);
+  line-height: 1.5;
+}
+
+
+/* 4.4 DataTables específicos */
+.dataTables_wrapper,
+.table-responsive {
+  overflow: visible !important;
+}
+
+.dataTables_wrapper .dataTables_length,
+.dataTables_wrapper .dataTables_filter {
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+.dataTables_wrapper .dataTables_filter input {
+  border-radius: 0.5rem;
+  border: 1px solid var(--gray-light);
+  padding: 0.5rem 1rem;
+  width: 250px;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.dataTables_wrapper .dataTables_filter input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(58, 134, 255, 0.15);
+  outline: none;
+}
+
+.dataTables_wrapper .dataTables_length label {
+  font-weight: 500;
+  color: var(--gray-dark);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.dataTables_wrapper .dataTables_length select {
+  border-radius: 0.5rem;
+  border: 1px solid var(--gray-light);
+  padding: 0.5rem;
+  font-size: 0.95rem;
+  background-color: white;
+  cursor: pointer;
+  margin: 0 0.5rem;
+  min-width: 70px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+}
+.dataTables_wrapper .dataTables_length select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 0.2rem rgba(58, 134, 255, 0.15);
+  outline: none;
+}
+
+.dataTables_wrapper .dataTables_info {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+  color: var(--gray);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.dataTables_wrapper .dataTables_paginate {
+  margin-top: 1.25rem;
+  padding-top: 0.75rem;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+  padding: 0.5rem 0.75rem;
+  margin: 0 0.15rem;
+  border-radius: 0.375rem;
+  border: 1px solid var(--gray-light);
+  background-color: white;
+  transition: all 0.2s ease;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover:not(.disabled):not(.current) {
+  background: var(--gray-light) !important;
+  color: var(--dark) !important;
+  border-color: var(--gray-light) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.dataTables_wrapper .dataTables_empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--gray);
+  font-style: italic;
+  font-size: 2rem;
+  background-color: rgba(0, 0, 0, 0.02);
+}
+.dataTables_processing {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  color: var(--primary);
+  font-weight: 600;
+  border-left: 4px solid var(--primary);
+}
+
+
+/* 4.5 Tooltips de ordenación en tablas */
+.table thead th[title] {
+  position: relative;
+}
+.table thead th[title]:not([title=""]):hover:after {
+  content: attr(title) !important;
+  position: absolute !important;
+  top: calc(100% + 8px) !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  background-color: #2d2d2d !important;
+  color: #ffffff !important;
+  padding: 0.6rem 0.9rem !important;
+  border-radius: 0.375rem !important;
+  font-size: 0.8rem !important;
+  z-index: 99999 !important;
+  white-space: nowrap !important;
+  font-weight: 500 !important;
+  text-transform: none !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  pointer-events: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+
+/* 4.6 Toasts (SweetAlert2) */
+.colored-toast .swal2-title,
+.colored-toast .swal2-icon {
+  color: #fff !important;
+}
+.colored-toast .swal2-timer-progress-bar {
+  background: #fff !important;
+}
+.colored-toast.swal2-icon-success { background: var(--success) !important; }
+.colored-toast.swal2-icon-error   { background: var(--danger)  !important; }
+.colored-toast.swal2-icon-warning { background: var(--warning) !important; }
+.colored-toast.swal2-icon-info    { background: var(--info)    !important; }
+.colored-toast.swal2-icon-question{ background: var(--primary) !important; }
+.colored-toast {
+  border-radius: var(--border-radius) !important;
+  box-shadow: 0 2px 16px var(--shadow) !important;
+  font-weight: 500;
+}
