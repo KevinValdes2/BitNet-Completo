@@ -6,238 +6,394 @@
     <meta charset="utf-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!-- The above 3 meta tags *must* come first in the head; any other head content must come *after* these tags -->
-    <title>Administracion Fractal</title>
+    <title>BitNet+ | Control Center</title>
 
-    <!-- Bootstrap CSS -->
     <link href="css/bootstrap.min.css" rel="stylesheet" />
-    <!-- Font Awesome CSS -->
     <link href="css/font-awesome.css" rel="stylesheet" />
 
-    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
     <script src="js/jquery.min.js"></script>
-    <!-- Bootstrap JS -->
     <script src="js/bootstrap.min.js"></script>
-    <!-- Chart.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.4/Chart.min.js"></script>
 
     <style>
-        html {
-            position: relative;
-            min-height: 100%;
+        /* === 1. DEFINICIÓN DE VARIABLES === */
+        :root {
+            /* --- MODO NEÓN NOCTURNO --- */
+            --bg-body: #0b1120;
+            
+            /* CORRECCIÓN: Fondo de menús SÓLIDO (Sin transparencia) */
+            --bg-card: #1e293b; 
+            
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            
+            /* Cyan Eléctrico */
+            --accent-color: #00e5ff;
+            --accent-glow: 0 0 15px rgba(0, 229, 255, 0.6); 
+            
+            --navbar-bg: rgba(11, 17, 32, 0.95); /* Casi sólido también para la barra */
+            --border-color: rgba(0, 229, 255, 0.3);
+            --nav-shadow: 0 4px 30px rgba(0, 229, 255, 0.15);
+
+            /* LOGO OSCURO */
+            --logo-filter-base: drop-shadow(0 0 2px rgba(255,255,255,0.1));
+            --logo-filter-pulse: drop-shadow(0 0 15px var(--accent-color));
         }
 
+        /* --- MODO DIURNO (LIMPIO) --- */
+        [data-theme="light"] {
+            --bg-body: #f0f4f8; 
+            
+            /* CORRECCIÓN: Fondo de menús SÓLIDO Blanco */
+            --bg-card: #ffffff;
+            
+            --text-main: #1e293b; 
+            --text-muted: #64748b;
+            
+            /* Azul Láser Vibrante */
+            --accent-color: #2563eb; 
+            --accent-glow: 0 0 12px rgba(37, 99, 235, 0.5); 
+            
+            --navbar-bg: #ffffff; /* Barra blanca sólida */
+            --border-color: rgba(37, 99, 235, 0.2);
+            --nav-shadow: 0 4px 25px rgba(37, 99, 235, 0.15);
+
+            /* LOGO CLARO: LIMPIO */
+            --logo-filter-base: none; 
+            --logo-filter-pulse: none;
+        }
+
+        /* === 2. ESTILOS GLOBALES === */
         body {
-            margin-bottom: 60px; /* Margin bottom by footer height */
-            transition: background-color 0.3s, color 0.3s;
+            background-color: var(--bg-body);
+            background-image: radial-gradient(circle at 50% 0%, rgba(var(--accent-color), 0.1) 0%, transparent 60%);
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            height: 100vh;
+            overflow-x: hidden;
+            transition: background 0.5s ease, color 0.5s ease;
+            animation: bootUp 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
         }
 
-        .enlaze { color: white; }
-
-        .footer {
-            position: absolute;
-            bottom: 0;
-            width: 100%;
-            height: 60px; /* Fixed height of the footer */
-            background-color: #f5f5f5;
+        @keyframes bootUp {
+            0% { opacity: 0; transform: scale(0.98) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
-        .iconos {
-            padding-left: 10px;
-            margin: 30px 0 0;
-            border-bottom: 1px solid #eee;
-            background-color: #337ab7;
-        }
-
-        .operaciones {
-            padding: 5px 25px;
-            margin: 0;
-            border-bottom: 1px solid #eee;
-            background-color: #337ab7;
-        }
-
+        /* Navbar Dinámica */
         .navbar-default {
-            background-color: #337ab7;
+            background: var(--navbar-bg) !important;
+            backdrop-filter: blur(15px);
+            border: none !important;
+            border-bottom: 1px solid var(--border-color) !important;
+            height: 70px;
+            box-shadow: var(--nav-shadow);
+            transition: all 0.5s ease;
         }
 
+        /* Enlaces del menú */
         .navbar-default .navbar-nav > li > a {
-            color: white;
+            color: var(--text-muted) !important;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            padding-top: 25px;
+            padding-bottom: 25px;
+            letter-spacing: 1px;
+            transition: all 0.3s;
         }
 
-        @media (max-width: 767px) {
-            .navbar-default .navbar-nav .open .dropdown-menu > li > a {
-                color: white;
-                background-color: transparent;
-            }
+        .navbar-default .navbar-nav > li > a:hover,
+        .navbar-default .navbar-nav .open > a {
+            color: var(--accent-color) !important;
+            background: transparent !important;
+            text-shadow: var(--accent-glow);
+            transform: translateY(-2px);
         }
 
-        /* Dropdown enhancements */
+        .navbar-default .navbar-nav > li > a::after {
+            content: '';
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            box-shadow: var(--accent-glow);
+            transition: all 0.3s;
+            opacity: 0;
+        }
+        .navbar-default .navbar-nav > li > a:hover::after {
+            width: 60%;
+            left: 20%;
+            opacity: 1;
+        }
+
+        /* Menús Desplegables (CORREGIDO: FONDO SÓLIDO) */
         .dropdown-menu {
-            border-radius: 4px;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+            background-color: var(--bg-card); /* Ahora es color sólido */
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5); /* Sombra más fuerte para separar del fondo */
+            padding: 10px 0;
+            border-radius: 8px;
+            z-index: 9999; /* Asegura que flote sobre todo */
         }
 
-        .dropdown-menu > li > a {
-            padding: 8px 20px;
+        .dropdown-menu > li > a { 
+            color: var(--text-muted); 
+            padding: 8px 20px; 
+            transition: 0.2s; 
+            font-weight: 500;
         }
 
         .dropdown-menu > li > a:hover {
-            background-color: #f5f5f5;
+            background-color: rgba(var(--accent-color), 0.1); /* Ligero tinte al pasar mouse */
+            background-color: rgba(37, 99, 235, 0.1); /* Fallback */
+            color: var(--accent-color);
+            padding-left: 25px;
+            text-shadow: var(--accent-glow);
+            border-left: 3px solid var(--accent-color);
         }
 
-        .dropdown-divider {
-            height: 1px;
-            margin: 9px 0;
-            background-color: #e5e5e5;
+        /* Logo y Footer */
+        .navbar-brand { 
+            height: 70px; 
+            display: flex; 
+            align-items: center; 
+            padding: 5px 15px;
+        }
+        
+        @keyframes logo-pulse {
+            0% { transform: scale(1); filter: var(--logo-filter-base); }
+            50% { transform: scale(1.08); filter: var(--logo-filter-pulse); } 
+            100% { transform: scale(1); filter: var(--logo-filter-base); }
         }
 
-        .dropdown-header {
-          font-weight: bold;
-          color: #6c757d !important;
-          padding: 8px 20px;
-        }
-
-        /* Icon spacing */
-        .navbar-nav > li > a > i,
-        .dropdown-menu > li > a > i {
-            margin-right: 8px;
-        }
-
-        /* Version info styling */
-        .version-info {
-            color: rgba(255,255,255,0.7);
-            margin-top: 15px;
-            font-size: 12px;
-        }
-    </style>
-
-    <style>
-        .navbar-brand {
-        display: flex;
-        align-items: center;
-        padding: 0;   
-        }
         .navbar-brand img {
-            display: block;
+            max-height: 55px; 
+            transition: all 0.3s ease;
+            animation: logo-pulse 3s infinite ease-in-out;
         }
+
+        .navbar-brand:hover img {
+            animation: logo-pulse 0.8s infinite ease-in-out;
+            cursor: pointer;
+        }
+
+        .footer {
+            background-color: var(--navbar-bg);
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            z-index: 10;
+        }
+
+        /* === SWITCH Y ICONOS === */
+        .theme-switch-wrapper {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            margin-right: 20px;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 50px;
+        }
+
+        .theme-switch input { display: none; }
+
+        .slider {
+            background-color: rgba(0, 0, 0, 0.3);
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+            border: 1px solid var(--accent-color);
+            box-shadow: var(--accent-glow);
+        }
+
+        .slider:before {
+            background-color: var(--accent-color);
+            bottom: 3px;
+            content: "";
+            height: 16px;
+            left: 4px;
+            position: absolute;
+            transition: .4s;
+            width: 16px;
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-color);
+        }
+
+        input:checked + .slider { background-color: rgba(255, 255, 255, 0.5); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        /* Icono al lado del switch */
+        .switch-icon {
+            margin-left: 20px; 
+            color: var(--accent-color);
+            font-size: 18px; 
+            text-shadow: var(--accent-glow);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .fa-sun-o:hover {
+            color: #ffd700 !important;
+            text-shadow: 0 0 10px #ffd700, 0 0 20px #ffea00;
+            transform: scale(1.2) rotate(45deg);
+        }
+
+        .fa-moon-o:hover {
+            color: #ffffff !important;
+            text-shadow: 0 0 10px #ffffff;
+            transform: scale(1.2) rotate(-10deg);
+        }
+
     </style>
 
     <script>
-        // Funciones para mostrar mensajes
-        function actualizar() { alert("Registro Modificado"); }
-        function guardar()    { alert("Registro Guardado"); }
-        function eliminar()   { alert("Registro Eliminado"); }
-        function buscar(url, titulo) {
-            window.open(url, titulo, "scrollbars=yes,height=550,width=1000");
-        }
+        (function () {
+            const savedTheme = localStorage.getItem('bitnet-theme');
+            if (savedTheme === 'light') {
+                document.documentElement.setAttribute('data-theme', 'light');
+            }
+        })();
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleSwitch = document.querySelector('.theme-switch input[type="checkbox"]');
+            const currentTheme = localStorage.getItem('bitnet-theme');
+            const icon = document.getElementById('modeIcon');
+
+            if (currentTheme === 'light') {
+                toggleSwitch.checked = true;
+                icon.className = "switch-icon fa fa-sun-o"; 
+            } else {
+                toggleSwitch.checked = false; 
+                icon.className = "switch-icon fa fa-moon-o"; 
+            }
+
+            toggleSwitch.addEventListener('change', function (e) {
+                if (e.target.checked) {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                    localStorage.setItem('bitnet-theme', 'light');
+                    icon.className = "switch-icon fa fa-sun-o"; 
+                } else {
+                    document.documentElement.setAttribute('data-theme', 'dark');
+                    localStorage.setItem('bitnet-theme', 'dark');
+                    icon.className = "switch-icon fa fa-moon-o"; 
+                }
+            });
+        });
     </script>
 
     <asp:ContentPlaceHolder runat="server" ID="scripts" />
-    <meta name="description" content="VOSS" />
 </head>
 
 <body>
     <form id="form1" runat="server">
 
-        <!-- Menú -->
-        <div id="MenuMaster" style="width:100%;">
-            <nav class="navbar navbar-default navbar-fixed-top" role="navigation">
-                <div class="container">
-
-                    <!-- Botón de menú para móviles -->
+        <div id="MenuMaster">
+            <nav class="navbar navbar-default navbar-fixed-top">
+                <div class="container-fluid">
+                    
                     <div class="navbar-header">
                         <button type="button" class="navbar-toggle" data-toggle="collapse" data-target=".navbar-collapse">
-                            <span class="sr-only">Toggle Navigation</span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
-                            <span class="icon-bar"></span>
+                            <span class="sr-only">Toggle</span>
+                            <span class="icon-bar" style="background:var(--text-main);"></span>
+                            <span class="icon-bar" style="background:var(--text-main);"></span>
+                            <span class="icon-bar" style="background:var(--text-main);"></span>
                         </button>
-
-                        <!-- Logo con clase navbar-brand -->
+                        
                         <a class="navbar-brand" href="<%= ResolveUrl(Routes.General.Home.Url) %>">
-                            <img alt="logo" src="/Linea/images/logobitnet2.png" width="100" height="30" />
+                            <img alt="BitNet+" src="/Linea/images/logo-bn-nuevo.png" />
                         </a>
                     </div>
 
                     <div class="navbar-collapse collapse">
                         <ul class="nav navbar-nav navbar-left">
-
-                            <!-- Inicio -->
                             <li id="inicio" runat="server" class="dropdown">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                                    <i class="fa fa-home"></i>
-                                    <%= Routes.General.Home.Title %>
-                                    <b class="caret"></b>
+                                    <i class="fa fa-th-large"></i> Dashboard
                                 </a>
-                                <ul id="inicioMenu" runat="server" class="dropdown-menu">
-                                    <!-- Se cargará dinámicamente -->
-                                </ul>
+                                <ul id="inicioMenu" runat="server" class="dropdown-menu"></ul>
                             </li>
-
-                            <!-- Catálogos -->
+                            
                             <li id="liCatalogos" runat="server" class="dropdown">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                                    <i class="fa fa-folder-o"></i> Catálogos
-                                    <b class="caret"></b>
+                                    <i class="fa fa-database"></i> Catálogos
                                 </a>
-                                <ul id="catalogosMenu" runat="server" class="dropdown-menu">
-                                    <!-- Se cargarán dinámicamente -->
-                                </ul>
+                                <ul id="catalogosMenu" runat="server" class="dropdown-menu"></ul>
                             </li>
 
-                            <!-- Reportes -->
                             <li id="liReportes" runat="server" class="dropdown">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                                    <i class="fa fa-pie-chart"></i> Reportes
-                                    <b class="caret"></b>
+                                    <i class="fa fa-line-chart"></i> Reportes
                                 </a>
-                                <ul id="reportesMenu" runat="server" class="dropdown-menu">
-                                    <!-- Se cargarán dinámicamente -->
-                                </ul>
+                                <ul id="reportesMenu" runat="server" class="dropdown-menu"></ul>
                             </li>
 
-                            <!-- Configuración -->
                             <li id="liConfig" runat="server" class="dropdown">
                                 <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                                    <i class="fa fa-gears"></i> Configuración
-                                    <b class="caret"></b>
+                                    <i class="fa fa-sliders"></i> Sistema
                                 </a>
-                                <ul id="configMenu" runat="server" class="dropdown-menu">
-                                    <!-- Se cargarán dinámicamente -->
-                                </ul>
+                                <ul id="configMenu" runat="server" class="dropdown-menu"></ul>
                             </li>
-
                         </ul>
 
-                        <div class="version-info navbar-right">
-                            <asp:Label ID="lblVersion" runat="server" CssClass="version-info" ToolTip="" />
+                        <div class="navbar-right" style="display:flex; align-items:center; padding-right:15px;">
+                            
+                            <div class="theme-switch-wrapper" title="Cambiar Tema (Día/Noche)">
+                                <label class="theme-switch" for="checkbox">
+                                    <input type="checkbox" id="checkbox" />
+                                    <div class="slider round"></div>
+                                </label>
+                                <i id="modeIcon" class="switch-icon fa fa-moon-o"></i>
+                            </div>
+
+                            <div style="margin-top:0px; margin-left: 15px;">
+                                <span class="label label-primary" style="background: rgba(0,0,0,0.05); color: var(--accent-color); border: 1px solid var(--accent-color); padding: 5px 10px; box-shadow: var(--accent-glow);">
+                                    <i class="fa fa-circle" style="font-size:8px; color:var(--accent-color); animation: blink 2s infinite;"></i> ONLINE
+                                </span>
+                            </div>
+
                         </div>
                     </div>
-
                 </div>
             </nav>
         </div>
 
-        <!-- Contenido principal -->
-        <div>
-            <div id="menuIconos" class="iconos">
-                <br />
-            </div>
+        <div style="padding-top: 85px; padding-bottom: 60px;">
             <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server" />
         </div>
 
-        <!-- Footer -->
         <footer class="footer">
-            <div class="container">
-                <p class="text-muted">
-                    <strong>Usuario:</strong>
-                    <%= Request.Cookies["login"]["usuario"] ?? "undefined" %>
-                    &nbsp;&nbsp;
-                    <strong>Perfil:</strong>
-                    <%= Request.Cookies["login"]["perfil"] ?? "undefined" %>
-                </p>
+            <div class="container-fluid">
+                <div class="pull-left">
+                    <span style="margin-right: 10px;">BitNet <strong style="color: var(--accent-color); text-shadow: var(--accent-glow);">OS</strong></span>
+                    <asp:Label ID="lblVersion" runat="server" style="color: var(--text-muted); font-size: 11px;" />
+                </div>
+                <div class="pull-right">
+                    <%= Request.Cookies["login"] != null ? Request.Cookies["login"]["usuario"] : "Admin" %>
+                </div>
             </div>
         </footer>
+
+        <style>
+            @keyframes blink { 0% { opacity: 1; text-shadow: var(--accent-glow); } 50% { opacity: 0.3; text-shadow: none; } 100% { opacity: 1; text-shadow: var(--accent-glow); } }
+        </style>
 
     </form>
 </body>
